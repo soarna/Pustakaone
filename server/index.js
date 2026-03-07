@@ -3,7 +3,7 @@
  * @module server/index
  */
 "use strict";
-const express = require("express"); // (j) express
+const express = require("express");
 const path    = require("path");
 const DB      = require("./config/db");
 
@@ -22,7 +22,9 @@ app.use((req, res, next) => {
 // (j) express built-in middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, "../client")));
+
+const clientPath = path.join(__dirname, "../client");
+app.use(express.static(clientPath));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // (i) Routes 
@@ -38,11 +40,13 @@ app.get("/api/health", async (req, res) => {
 
 // Fallback ke SPA
 app.get("*", (req, res) =>
-  res.sendFile(path.join(__dirname, "../client/index.html"))
+  res.sendFile(path.join(clientPath, "index.html"))
 );
 
 app.listen(PORT, "0.0.0.0", async () => {
   const ok = await DB.testConnection();
   console.log(`\nPustakaOne berjalan di http://localhost:${PORT}`);
+  console.log(`Client path: ${clientPath}`);
   console.log(ok ? "Database : Terhubung" : "Database : GAGAL — cek config/db.js");
 });
+```
