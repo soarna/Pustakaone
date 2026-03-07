@@ -49,4 +49,3 @@ app.listen(PORT, "0.0.0.0", async () => {
   console.log(`Client path: ${clientPath}`);
   console.log(ok ? "Database : Terhubung" : "Database : GAGAL — cek config/db.js");
 });
-```
